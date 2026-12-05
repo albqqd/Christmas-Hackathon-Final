@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.data/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local handoff references: do not publish until rights/privacy are reviewed
+docs/references/
+
+docs/CHAT_CONTEXT.md
+docs/CODEX_START.txt
+
+.vercel/
+.env.local
+.data/

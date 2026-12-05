@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 44" preserveAspectRatio="none" shape-rendering="crispEdges">
+<!-- Carved pine planks -->
+<path fill="#351c20" d="M6 8h140v2h4v4h2v8h-3v3h2v11h-2v4h-5v3H7v-2H3v-4H1V24h2v-3H0v-9h3v-2h3z"/>
+<path fill="#67361f" d="M6 10h140v2h3v10h-5v2h4v12h-3v3H7v-2H4V23h5v-2H3v-9h3z"/>
+<path fill="#99552b" d="M7 10h138v2h3v8h-6v2h4v12h-3v3H9v-2H5V23h8v-2H4v-8h3z"/>
+<path fill="#be7638" d="M6 11h140v3h-21v-1H37v1H6zm1 22h15v1h17v1H10v-1H7zm119 1h18v1h-18z"/>
+<path fill="#713a23" d="M3 20h11v1h10v1H10v1H4zm120 9h12v-1h11v1h-10v1h-13zM15 36h25v1H15zm62 1h15v-1h13v1H93v1H77zM36 14h28v1H36zm88 4h15v1h-15z"/>
+<path fill="#d6954c" d="M10 24h9v1h-9zm53-10h17v1H63zm73 16h10v1h-10zM7 10h134v1H7zM19 33h11v1H19z"/>
+<!-- A dusting of snow and short knotted loops -->
+<path fill="#adc5df" d="M4 11h4V8h24V7h17v2h14v2H27v1H4zm96-2h11V7h28v2h7v3h-15v-1h-31z"/>
+<path fill="#fff5db" d="M6 9h4V7h20V6h17v2h13v1H24v1H6zm98-1h9V6h24v2h7v2h-16V9h-24z"/>
+<defs><g id="cord"><path fill="#492621" d="M0 2h5v10h1v4H-1v-4h1z"/><path fill="#bc8140" d="M1 1h3v12H1zM0 13h5v2H0z"/><path fill="#fbd18c" d="M1 2h2v2H1zm0 4h2v2H1zm0 4h2v2H1zM0 13h4v1H0z"/></g></defs>
+<use href="#cord" x="17"/><use href="#cord" x="130"/>
+</svg>

@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50" shape-rendering="crispEdges">
+<defs><g id="twig"><path fill="#081832" d="M0 0h14v4h10v4h12v4h7v4h6v4H36v6h-5v-6H20v9h-4v-5h-6v-8H0z"/><path fill="#164462" d="M0 5h13v4h14v4h11v4H25v-2h-8v5h-3v-7H0z"/><path fill="#6785cd" d="M0 0h16v3h10v4h7v4h6v3H22v-3H9v2H0z"/><path fill="#c6d9ff" d="M0 0h16v3h10v4h5v2H19V6H7v2H0z"/></g></defs><use href="#twig" x="48" y="17"/><use href="#twig" x="26" y="10"/><use href="#twig" y="16"/><use href="#twig"/></svg>

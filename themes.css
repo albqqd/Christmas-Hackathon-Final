@@ -1,0 +1,186 @@
+/* ===== Garlands on every window + three looks (switch: ?theme=velvet | night | tree) ===== */
+.paper,
+.cave,
+.room-choice {
+  position: relative;
+  border-radius: 22px;
+  padding-top: max(72px, clamp(22px, 3.2vw, 48px));
+}
+/* Body of the garland: a whole number of loops (round), so it never stops mid-curve. */
+.paper::before,
+.cave::before,
+.room-choice::before {
+  content: "";
+  position: absolute;
+  left: 58px;
+  right: 58px;
+  top: -4px;
+  height: 84px;
+  pointer-events: none;
+  background: var(--garland) round 0 0 / 420px 84px;
+  z-index: 2;
+}
+/* Ends: both wires wrap around a nail and leave a curly tail. */
+.paper::after,
+.cave::after,
+.room-choice::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: -4px;
+  height: 84px;
+  pointer-events: none;
+  background:
+    var(--garland-left) left top / 44px 84px no-repeat,
+    var(--garland-right) right top / 44px 84px no-repeat;
+  z-index: 2;
+}
+
+/* A — Red velvet: deep red windows, warm garland, ornament silhouettes in the corners. */
+html[data-theme="velvet"] {
+  --garland: url("/garland/warm.svg");
+  --garland-left: url("/garland/warm-end-left.svg");
+  --garland-right: url("/garland/warm-end-right.svg");
+  --gold: #f2c879;
+  --field: rgba(0, 0, 0, 0.24);
+  --green: #b8862e;
+  --red: #26060d;
+}
+html[data-theme="velvet"] :is(.paper, .room-choice) {
+  background:
+    url("/garland/deco-warm.svg") no-repeat left 12px top 34px / 150px auto,
+    url("/garland/deco-warm.svg") no-repeat right 12px top 34px / 150px auto,
+    radial-gradient(120% 80% at 50% 40%, #4a0e1a 0%, #380a14 55%, #26060d 100%);
+  background-blend-mode: soft-light, soft-light, normal;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 210, 150, 0.16);
+}
+html[data-theme="velvet"] .primary {
+  --face: #e9b85c;
+  --edge: #9a6b22;
+  color: #3a1a00;
+}
+html[data-theme="velvet"] .secondary {
+  --face: rgba(0, 0, 0, 0.28);
+  --edge: rgba(0, 0, 0, 0.4);
+}
+html[data-theme="velvet"] .inside .landscape:after {
+  background: rgba(26, 3, 8, 0.6);
+}
+
+/* B — Night lights: deep navy glass windows with a gold garland and a warm glow. */
+html[data-theme="night"] {
+  --garland: url("/garland/gold.svg");
+  --garland-left: url("/garland/gold-end-left.svg");
+  --garland-right: url("/garland/gold-end-right.svg");
+  --gold: #ffd27e;
+  --field: rgba(255, 255, 255, 0.07);
+}
+html[data-theme="night"] :is(.paper, .room-choice) {
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(255, 200, 110, 0.14), transparent 70%),
+    rgba(12, 18, 46, 0.86);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 220, 160, 0.18);
+}
+html[data-theme="night"] .primary {
+  --face: #d8463b;
+  --edge: #922a24;
+}
+html[data-theme="night"] .secondary {
+  --face: rgba(255, 255, 255, 0.1);
+  --edge: rgba(0, 0, 0, 0.35);
+}
+
+/* C — Christmas tree: dark green windows, gold edge, multicolour garland. */
+html[data-theme="tree"] {
+  --garland: url("/garland/multi.svg");
+  --garland-left: url("/garland/multi-end-left.svg");
+  --garland-right: url("/garland/multi-end-right.svg");
+  --gold: #f4cf73;
+  --field: rgba(0, 0, 0, 0.22);
+  --green: #c8322b;
+}
+html[data-theme="tree"] :is(.paper, .room-choice) {
+  background:
+    url("/garland/deco-gold.svg") no-repeat right 14px bottom 10px / 120px auto,
+    radial-gradient(110% 80% at 50% 30%, #1b4a33 0%, #123826 60%, #0c2a1c 100%);
+  background-blend-mode: soft-light, normal;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 2px rgba(244, 207, 115, 0.35);
+}
+html[data-theme="tree"] .primary {
+  --face: #c8322b;
+  --edge: #8a1f1a;
+}
+html[data-theme="tree"] .secondary {
+  --face: rgba(0, 0, 0, 0.3);
+  --edge: rgba(0, 0, 0, 0.45);
+}
+.room-choice {
+  padding: 74px clamp(18px, 3vw, 32px) 26px;
+}
+
+/* Header, tabs, inner blocks and dialogs follow the chosen look. */
+html[data-theme="velvet"] {
+  --head: #300912f2;
+  --bar: #24060d;
+  --inner: rgba(0, 0, 0, 0.22);
+  --inner2: rgba(0, 0, 0, 0.3);
+  --dialog: #300912fa;
+}
+html[data-theme="night"] {
+  --head: rgba(12, 18, 46, 0.9);
+  --bar: #18214d;
+  --inner: rgba(255, 255, 255, 0.06);
+  --inner2: rgba(0, 0, 0, 0.25);
+  --dialog: #0f1638fa;
+}
+html[data-theme="tree"] {
+  --head: #123826f2;
+  --bar: #0d2b1d;
+  --inner: rgba(0, 0, 0, 0.22);
+  --inner2: rgba(0, 0, 0, 0.28);
+  --dialog: #123826fa;
+}
+.room-head {
+  background: var(--head);
+  border-radius: 22px 22px 0 0;
+}
+.tabs,
+.chat-tabs,
+.bottom-nav,
+.login,
+.icon-btn {
+  background: var(--bar);
+}
+.login,
+.icon-btn {
+  border-radius: 12px;
+}
+.tree-heading,
+.tree-footer,
+.wish-edit,
+.wish-card,
+.mail,
+.code-strip,
+.recipient {
+  background: var(--inner);
+  border-radius: 14px;
+}
+.tree-stage {
+  background: var(--inner2);
+}
+.gift-tree {
+  border-radius: 16px;
+  overflow: hidden;
+}
+dialog {
+  background: var(--dialog);
+  border-radius: 22px;
+}

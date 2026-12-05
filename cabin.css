@@ -1,0 +1,664 @@
+.cabin-stage {
+  --ease: cubic-bezier(0.65, 0, 0.22, 1);
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b1535;
+  touch-action: manipulation;
+}
+body:has(.cabin-stage) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.forest,
+.world,
+.forest-ui,
+.near,
+.veil,
+.cabin-room,
+.room-art {
+  position: absolute;
+  inset: 0;
+}
+.forest {
+  z-index: 0;
+}
+.world,
+.near {
+  transform-origin: var(--dx) var(--dy);
+}
+.door-frame {
+  position: absolute;
+  left: calc(100% * 1151 / 1672);
+  top: calc(100% * 513 / 941);
+  width: calc(100% * 87 / 1672);
+  height: calc(100% * 137 / 941);
+  perspective: 420px;
+  padding: 0;
+  min-height: 0;
+  filter: none !important;
+  transition: none;
+}
+.door-frame:before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.door-light,
+.door-leaf {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+}
+.door-light {
+  background: radial-gradient(#ffd99a, #e8a864 65%, #a95322);
+  box-shadow:
+    0 0 26px 6px #ffb340,
+    0 10px 55px #ffc054;
+  opacity: 0.3;
+  animation: threshold 3s ease-in-out infinite alternate;
+}
+@keyframes threshold {
+  to {
+    opacity: 0.62;
+  }
+}
+.door-leaf {
+  transform-origin: left center;
+  /* Reverse the local depth axis so the leaf swings away from the viewer. */
+  transform: scaleZ(-1) rotateY(0deg) scaleZ(-1);
+  backface-visibility: hidden;
+  background: url("/holiday/night.webp") calc(100% * 1151 / 1585)
+    calc(100% * 513 / 804) / calc(100% * 1672 / 87) calc(100% * 941 / 137);
+}
+.door-frame:focus-visible .door-light {
+  animation: none;
+  opacity: 0.85;
+}
+.near,
+.veil,
+.forest-ui {
+  pointer-events: none;
+}
+.near:before,
+.near:after {
+  content: "";
+  position: absolute;
+  background: url("/pixels/bough.svg") center/contain no-repeat;
+  width: 15vw;
+  aspect-ratio: 2;
+  bottom: -1vw;
+  left: -3vw;
+  transform: rotate(-12deg);
+}
+.near:after {
+  left: auto;
+  right: -5vw;
+  bottom: 0;
+  transform: scaleX(-1) rotate(-16deg);
+}
+.forest-ui button {
+  pointer-events: auto;
+}
+.cabin-stage[data-room="true"] .cabin-room {
+  opacity: 1;
+  transform: scale(1);
+}
+.cabin-stage[data-room="false"] .cabin-room,
+.cabin-stage[data-room="true"] .forest {
+  pointer-events: none;
+}
+.cabin-stage[data-room="true"][data-moving="false"] .forest {
+  visibility: hidden;
+}
+.cabin-stage[data-room="true"][data-moving="false"] .forest * {
+  animation-play-state: paused;
+}
+.cabin-stage[data-room="true"] .forest-ui {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.cabin-stage[data-primed][data-room="true"] .world {
+  transform: translate3d(var(--tx), var(--ty), 0) scale(var(--zoom));
+}
+.cabin-stage[data-primed][data-room="true"] .near {
+  transform: translate3d(var(--tx), var(--ty), 0) scale(var(--near));
+  opacity: 0;
+}
+.cabin-stage[data-room="true"] .door-leaf {
+  transform: scaleZ(-1) rotateY(-80deg) scaleZ(-1);
+}
+.cabin-stage[data-room="true"] .door-light {
+  animation: none;
+  opacity: 1;
+}
+.veil {
+  opacity: 0;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse at center,
+    #e8a864 6%,
+    #9f582c 55%,
+    #1f1108
+  );
+}
+.cabin-stage[data-moving="true"] {
+  & .world,
+  & .near,
+  & .door-leaf,
+  & .cabin-room,
+  & .forest-ui {
+    will-change: transform;
+  }
+  & .world {
+    transition: transform 840ms var(--ease) 140ms;
+  }
+  & .near {
+    transition:
+      transform 840ms var(--ease) 140ms,
+      opacity 520ms ease 200ms;
+  }
+  & .door-leaf {
+    transition: transform 260ms var(--ease);
+  }
+  & .door-light {
+    animation: none;
+    transition: opacity 260ms ease;
+  }
+  & .forest-ui {
+    transition:
+      opacity 260ms ease,
+      transform 260ms ease;
+  }
+  & .cabin-room {
+    transition:
+      opacity 370ms ease 880ms,
+      transform 370ms ease-out 880ms;
+  }
+  & .veil {
+    animation: firelight 1250ms linear both;
+  }
+}
+@keyframes firelight {
+  0%,
+  49.6%,
+  100% {
+    opacity: 0;
+  }
+  70.4% {
+    opacity: 0.96;
+  }
+  81.6% {
+    opacity: 1;
+  }
+}
+.cabin-stage[data-moving="true"][data-room="false"] {
+  & .veil {
+    animation-direction: reverse;
+  }
+  & .forest-ui,
+  & .door-leaf,
+  & .door-light {
+    transition-delay: 990ms;
+  }
+  & .cabin-room {
+    transition-delay: 0ms;
+  }
+  & .world {
+    transition-delay: 270ms;
+  }
+  & .near {
+    transition-delay: 270ms, 530ms;
+  }
+}
+.auth .chalet {
+  background-image: url("/holiday/room.webp");
+  animation: none;
+  image-rendering: pixelated;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cabin-stage :is(.world, .near, .door-leaf, .forest-ui, .cabin-room) {
+    transform: none !important;
+    will-change: auto !important;
+  }
+  .cabin-stage[data-moving="true"] :is(.forest-ui, .cabin-room) {
+    transition: opacity 300ms ease !important;
+  }
+  .cabin-stage .near {
+    opacity: 1 !important;
+  }
+}
+
+.cabin-stage[data-room="false"][data-moving="false"] .cabin-room {
+  visibility: hidden;
+}
+.cabin-stage {
+  --top: max(18px, calc(env(safe-area-inset-top) + 12px));
+  --bottom: max(22px, calc(env(safe-area-inset-bottom) + 14px));
+  --side: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  overscroll-behavior: none;
+  background: #060d34;
+}
+html:has(.cabin-stage) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.artwork {
+  position: absolute;
+  background: url("/holiday/night.webp") center/100% 100%;
+  image-rendering: pixelated;
+}
+.door-frame:before {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: max(48px, 100%);
+  height: max(48px, 100%);
+  transform: translate(-50%, -50%);
+}
+.cabin-stage[data-moving="true"] .snowfall i,
+.cabin-stage[data-room="true"] .snowfall i {
+  animation-play-state: paused;
+}
+.forest-ui {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(var(--top), 6vh) var(--side) max(var(--bottom), 5vh);
+}
+@font-face {
+  font-family: Abibas;
+  src: url("/fonts/abibas/Abibas.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.forest-title {
+  text-align: center;
+  color: #fff5df;
+  text-shadow:
+    0 0.04em #34203a,
+    0 3px 14px #06102f;
+}
+.forest-title h1 {
+  font:
+    400 min(10.8vw, 17vh)/0.97 Abibas,
+    var(--display);
+  letter-spacing: 0;
+  text-shadow:
+    0 0.045em #392b51,
+    0 4px 14px #0b133b;
+}
+.forest-title em {
+  font-style: normal;
+  color: #ffd27e;
+  text-shadow:
+    0 0.045em #833e31,
+    0 4px 14px #0b133b;
+}
+.forest-title p {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  margin-top: 8px;
+}
+.forest-title p.forest-tagline {
+  font-size: clamp(16px, 1.6vw, 21px);
+  font-weight: 700;
+  letter-spacing: 0;
+  max-width: 30ch;
+  margin: 14px auto 0;
+  line-height: 1.35;
+}
+.enter-house {
+  width: min(100%, 304px);
+  height: 88px;
+  flex-shrink: 0;
+  background: url("/pixels/wood-sign.svg") center/100% 100% no-repeat;
+  image-rendering: pixelated;
+  color: #fff2d2;
+  text-shadow:
+    0 2px #54291b,
+    1px 1px 3px #42180d;
+  font: 400 22px var(--display);
+  padding: 9px 0 0;
+}
+.cabin-room {
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0.95);
+  background: #311924;
+  display: grid;
+  place-items: center;
+  padding: var(--top) var(--side) var(--bottom);
+}
+.room-art {
+  background: url("/holiday/room.webp") center/cover;
+  image-rendering: pixelated;
+}
+.room-choice,
+.back-forest,
+.account-link {
+  color: var(--text);
+  text-shadow:
+    0 0 2px #190d0a,
+    0 0 4px #190d0a,
+    0 1px 4px #190d0a,
+    0 2px 7px #160907,
+    0 0 14px #160907;
+}
+.back-forest {
+  position: absolute;
+  left: max(var(--side), 3vw);
+  top: var(--top);
+  font-weight: 500;
+}
+.room-choice {
+  width: min(100%, 610px);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.room-choice h2 {
+  font: 500 clamp(30px, 3.8vw, 52px)/1.1 var(--display);
+  letter-spacing: -0.02em;
+  outline: 0;
+}
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 4px;
+}
+.invitation {
+  --pigment: #8e322d;
+  --hover: #a33b35;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  position: relative;
+  text-shadow: none;
+  padding: 24px 22px;
+  background: var(--pigment);
+  border: 1px solid rgb(214 166 103 / 0.54);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 -5px 12px #1a100c33,
+    0 4px #281713,
+    0 8px 22px #1a100c69;
+}
+.invitation.elf {
+  --pigment: #2d4f3e;
+  --hover: #37604b;
+}
+.invitation:after,
+.invitation:before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.invitation:after {
+  inset: 6px;
+  border: 1px solid #d6a6674a;
+  border-radius: 7px;
+}
+.invitation:before {
+  inset: 0;
+  border-radius: inherit;
+  background: url("/holiday/grain.svg");
+  opacity: 0.04;
+}
+.invitation .role-sprite {
+  color: var(--gold);
+  width: 48px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  height: 56px;
+  flex: none;
+}
+.invitation b {
+  display: block;
+  font: 500 30px/1.1 var(--display);
+}
+.invitation span span {
+  font-size: 15px;
+  font-weight: 400;
+}
+.invitation small {
+  margin-left: auto;
+  align-self: start;
+  font: 12px var(--mono);
+  color: var(--text);
+  opacity: 0.8;
+}
+.account-link {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  font-size: 16px;
+}
+.cabin-stage button:focus-visible {
+  outline: 3px solid #ffe6aa;
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cabin-stage button:hover {
+    filter: none;
+  }
+  .invitation:hover {
+    transform: translateY(-3px);
+    background: var(--hover);
+    border-color: var(--gold);
+  }
+  .enter-house:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+  .back-forest:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .door-frame:hover .door-light {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+@media (max-aspect-ratio: 5/4) {
+  .artwork {
+    mask-image: linear-gradient(transparent, #000 4%);
+  }
+  .forest-title {
+    width: 100%;
+    align-self: center;
+  }
+  .forest-title h1 {
+    font-size: clamp(2rem, 8.5vw, 3.6rem);
+  }
+  .forest-title p {
+    font-size: clamp(12px, 3.3vw, 17px);
+  }
+  .forest-title p.forest-tagline {
+    font-size: clamp(15px, 4.2vw, 19px);
+  }
+  .forest-ui {
+    padding: var(--top) var(--side) var(--bottom);
+  }
+  .near:before,
+  .near:after {
+    width: 24vw;
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  .room-art {
+    background-position: 94% center;
+  }
+}
+@media (max-width: 767px) {
+  .role-cards {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+    gap: 14px;
+  }
+  .room-choice {
+    width: min(100%, 354px);
+  }
+  .invitation {
+    padding: 16px 20px;
+    gap: 16px;
+  }
+  .room-choice h2 {
+    font-size: clamp(24px, 7.7vw, 36px);
+  }
+}
+@media (max-height: 760px) {
+  .room-choice,
+  .role-cards {
+    gap: 10px;
+  }
+  .room-choice h2 {
+    font-size: clamp(24px, 6vw, 34px);
+  }
+  .invitation {
+    padding: 14px 16px;
+  }
+  .invitation b {
+    font-size: 26px;
+  }
+  .enter-house {
+    min-height: 50px;
+  }
+}
+@media (max-height: 519px) {
+  .forest-ui {
+    padding: var(--top) var(--side) var(--bottom);
+  }
+  .forest-title {
+    width: 56%;
+  }
+  .forest-title h1 {
+    font-size: clamp(28px, 8.5vh, 44px);
+  }
+  .forest-title p {
+    font-size: 12px;
+  }
+  .enter-house {
+    width: min(38%, 230px);
+    align-self: flex-start;
+    margin-left: 9%;
+  }
+  .room-choice {
+    max-height: 100%;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 4px;
+  }
+  .room-choice h2 {
+    font-size: 24px;
+  }
+  .role-cards {
+    grid-auto-rows: max-content;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .invitation {
+    padding: 12px 16px;
+  }
+  .invitation b {
+    font-size: 22px;
+  }
+}
+@media (max-height: 519px) and (max-width: 575px) {
+  .cabin-room {
+    padding-top: calc(var(--top) + 48px);
+  }
+  .forest-title {
+    width: 100%;
+  }
+  .enter-house {
+    align-self: center;
+    width: 220px;
+    margin: 0;
+  }
+}
+
+.room-choice h2,
+.invitation b {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.room-choice h2 {
+  font-size: clamp(23px, 3.3vw, 42px);
+}
+.invitation b {
+  font-size: 24px;
+}
+.invitation {
+  gap: 12px;
+}
+@media (min-aspect-ratio: 1.251/1) {
+  .forest-ui {
+    justify-content: center;
+    align-items: center;
+    gap: clamp(12px, 4vh, 40px);
+    padding: var(--top) 0 var(--bottom) var(--side);
+    width: 43%;
+  }
+  .forest-title {
+    width: 100%;
+  }
+  .forest-title em {
+    display: block;
+  }
+  .forest-title h1 {
+    font-size: min(10.8vw, 17vh);
+  }
+  .enter-house {
+    margin: 0;
+    align-self: center;
+    width: min(90%, 304px);
+  }
+}
+@media (max-aspect-ratio: 5/4) {
+  .forest-ui {
+    padding-top: calc(var(--top) + 2vh);
+  }
+  .forest-title h1 {
+    font-size: clamp(38px, 13.2vw, 78px);
+  }
+  .forest-title p {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  .enter-house {
+    width: min(100%, 280px);
+    height: 81px;
+    font-size: 20px;
+  }
+}
+@media (max-height: 519px) {
+  .enter-house {
+    height: 62px;
+    max-width: 218px;
+    font-size: clamp(13px, 2.25vw, 16px);
+  }
+  .invitation .role-sprite {
+    width: 38px;
+    height: 42px;
+  }
+  .invitation b {
+    font-size: 20px;
+  }
+  .room-choice h2 {
+    font-size: 22px;
+  }
+}
